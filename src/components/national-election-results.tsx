@@ -21,16 +21,16 @@ function SeatChamber({ results }: { results: OfficialResults }) {
 
   return (
     <figure className="relative mx-auto w-full max-w-[500px]">
-      <svg viewBox="0 0 420 235" role="img" aria-label={results.totalSeats + " projected parliamentary seats. Each dot represents one seat."} className="w-full">
+      <svg viewBox="0 0 420 235" role="img" aria-label={results.totalSeats + " parliamentary seats. Each dot represents one seat."} className="w-full">
         {points.map((point, index) => (
           <circle key={index} cx={point.x} cy={point.y} r={5.4} fill={partyColour(seats[index].abbrev)} stroke="#ffffff" strokeOpacity="0.16" strokeWidth="0.8">
-            <title>{seats[index].name} · projected seat</title>
+            <title>{seats[index].name} · seat</title>
           </circle>
         ))}
         <text x="210" y="183" textAnchor="middle" fill="#092a56" fontFamily="Arial, sans-serif" fontSize="38" fontWeight="700">{results.majority}</text>
         <text x="210" y="204" textAnchor="middle" fill="#365578" fontFamily="Arial, sans-serif" fontSize="11">seats for a majority</text>
       </svg>
-      <figcaption className="text-center text-[11px] text-[#607995]">One dot = one projected seat · {results.totalSeats} seats currently projected</figcaption>
+      <figcaption className="text-center text-[11px] text-[#607995]">One dot = one seat · {results.totalSeats} confirmed seats</figcaption>
     </figure>
   );
 }
@@ -42,10 +42,10 @@ export function NationalResults({ results }: { results: OfficialResults }) {
   const government = results.blocs.government.seats;
   const opposition = results.blocs.opposition.seats;
   const headline = government >= results.majority
-    ? "Government parties hold a projected majority"
+    ? "Government parties hold a majority"
     : opposition >= results.majority
-      ? "Opposition parties hold a projected majority"
-      : "No bloc has a projected majority";
+      ? "Opposition parties hold a majority"
+      : "No bloc has a majority";
   const percent = (value: number) => value.toFixed(1) + "%";
 
   function rows(parties: OfficialResults["parties"]) {
@@ -72,7 +72,7 @@ export function NationalResults({ results }: { results: OfficialResults }) {
       <div className="relative flex flex-col bg-[linear-gradient(145deg,#ffffff_0%,#edf6ff_100%)] px-6 py-7 text-[#092a56] sm:px-8">
         <div className="flex items-center justify-between gap-4">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#005bb5]">The shape of Parliament</p>
-          <span className="rounded-full border border-[#bed7f1] px-2.5 py-1 text-[10px] font-semibold text-[#365578]">Projected seats</span>
+          <span className="rounded-full border border-[#bed7f1] px-2.5 py-1 text-[10px] font-semibold text-[#365578]">Official seats</span>
         </div>
         <h2 className="mt-4 max-w-lg text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{headline}</h2>
         <div className="mt-4 rounded-xl border border-[#c9def3] bg-white px-4 py-3">
@@ -119,7 +119,7 @@ export function NationalResults({ results }: { results: OfficialResults }) {
           <summary className="cursor-pointer py-2 text-xs font-bold text-[#005bb5]">All other parties ({others.length})</summary>
           <ul>{rows(others)}</ul>
         </details>}
-        <p className="mt-3 text-[10px] leading-4 text-[#607995]">Preliminary Electoral Commission results · Leads and projected seats can change.</p>
+        <p className="mt-3 text-[10px] leading-4 text-[#607995]">Official Electoral Commission count · 27 November 2026.</p>
       </div>
     </section>
   );
