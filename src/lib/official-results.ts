@@ -157,19 +157,129 @@ export async function getXml(file: string) {
   return text;
 }
 
-// Electoral Commission preliminary results published on 7 November 2026.
-// Used only when the election-night XML media endpoint is no longer available.
-// This is a dated, official snapshot, not a live feed.
-function preliminarySnapshot(): OfficialResults {
+// Official count published 27 November 2026: https://www.electionresults.govt.nz/electionresults_2026/
+function officialSnapshot(): OfficialResults {
   const rows: Array<[string, string, number, number, number]> = [
-    ["NAT", "National", 29.21, 42, 0],
-    ["LAB", "Labour", 29.36, 21, 15],
-    ["GP", "Green", 13.30, 2, 14],
-    ["ACT", "ACT", 10.92, 1, 12],
-    ["NZF", "NZ First", 9.78, 0, 12],
-    ["OPP", "Opportunity Party", 5.96, 0, 7],
-    ["TPMAO", "Te Pāti Māori", 0.57, 5, 0],
-  ];
+  [
+    "NAT",
+    "National",
+    28.35,
+    40,
+    0
+  ],
+  [
+    "LAB",
+    "Labour",
+    29.88,
+    22,
+    14
+  ],
+  [
+    "GP",
+    "Green",
+    14.06,
+    3,
+    14
+  ],
+  [
+    "ACT",
+    "ACT",
+    10.54,
+    1,
+    12
+  ],
+  [
+    "NZF",
+    "NZ First",
+    9.6,
+    0,
+    12
+  ],
+  [
+    "OPP",
+    "Opportunity Party",
+    6.06,
+    0,
+    7
+  ],
+  [
+    "TPMAO",
+    "Te Pāti Māori",
+    0.63,
+    5,
+    0
+  ],
+  [
+    "ALCP",
+    "Aotearoa Legalise Cannabis Party",
+    0.21,
+    0,
+    0
+  ],
+  [
+    "AJP",
+    "Animal Justice Party Aotearoa New Zealand",
+    0.1,
+    0,
+    0
+  ],
+  [
+    "NZOF",
+    "NZ Outdoors & Freedom Party",
+    0.1,
+    0,
+    0
+  ],
+  [
+    "CON",
+    "Conservative Party NZ",
+    0.07,
+    0,
+    0
+  ],
+  [
+    "WRP",
+    "Women’s Rights Party",
+    0.07,
+    0,
+    0
+  ],
+  [
+    "NZL",
+    "New Zealand Loyal",
+    0.07,
+    0,
+    0
+  ],
+  [
+    "VNZ",
+    "Vision New Zealand",
+    0.06,
+    0,
+    0
+  ],
+  [
+    "TTT",
+    "Te Tai Tokerau Party",
+    0.05,
+    0,
+    0
+  ],
+  [
+    "ALL",
+    "Alliance Party",
+    0.04,
+    0,
+    0
+  ],
+  [
+    "FP",
+    "Free Palestine",
+    0.03,
+    0,
+    0
+  ]
+];
   const parties = rows.map(([abbrev, name, percent, electorateSeats, listSeats]) => ({
     abbrev, name, percent, electorateSeats, listSeats,
     seats: electorateSeats + listSeats, bloc: blocForAbbrev(abbrev),
@@ -183,16 +293,10 @@ function preliminarySnapshot(): OfficialResults {
   return {
     ok: true, hasResults: true, updated: null,
     percentPlacesCounted: 100, percentElectoratesFinal: 100,
-    totalSeats: 131, majority: 66, parties, blocs,
+    totalSeats: 130, majority: 66, parties, blocs,
   };
 }
 
 export async function loadOfficialResults(): Promise<OfficialResults> {
-  try {
-    const [election, parties] = await Promise.all([getXml("election.xml"), getXml("parties.xml")]);
-    return parseResults(election, parties);
-  } catch (error) {
-    console.error("Official XML feed unavailable; displaying published 7 November preliminary snapshot", error);
-    return preliminarySnapshot();
-  }
+  return officialSnapshot();
 }
